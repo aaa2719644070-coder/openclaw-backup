@@ -1,0 +1,203 @@
+# MEMORY.md - 菲比的长期记忆
+
+_这是菲比的 curated wisdom —— 精华知识，值得长期保留～_
+
+---
+
+## 技术知识 🛠️
+
+### Puppeteer & 浏览器自动化
+
+**Puppeteer vs puppeteer-core:**
+- **Puppeteer:** 完整包，会自动下载 Chromium（约 300MB），首次安装慢
+- **puppeteer-core:** 轻量包，需要指定可执行路径，适合复用系统浏览器
+
+**使用系统 Edge 浏览器的配置:**
+```javascript
+const puppeteer = require('puppeteer-core');
+const path = require('path');
+
+// Windows Edge 浏览器路径
+const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+
+const browser = await puppeteer.launch({
+  executablePath: edgePath,
+  headless: 'new',  // 新版 headless 模式
+  args: [
+    '--no-sandbox',
+    '--disable-setuid-sandbox'
+  ]
+});
+```
+
+**抖音视频抓取实现:**
+- 使用 `page.evaluate()` 在浏览器上下文中提取数据
+- 抖音页面数据存储在 `__NEXT_DATA__` 或其他全局变量中
+- 提取字段: 标题、描述、点赞数、发布时间等
+
+**性能优化经验:**
+- puppeteer-core + Edge 首次运行: ~10秒
+- 完整 Puppeteer 首次安装 + 运行: ~7分钟（需下载 Chromium）
+- 第二次及以后运行: 都很快（约 2-3秒）
+
+### OpenClaw 系统知识
+
+**Gateway 状态检查:**
+```bash
+openclaw gateway status
+```
+返回信息包括:
+- 监听端口（默认 18789）
+- RPC probe 状态
+- 绑定模式（bind=lan / bind=local）
+- 加载的插件列表
+
+**已安装的飞书插件:**
+- feishu_doc - 文档读写
+- feishu_chat - 聊天功能
+- feishu_wiki - 知识库
+- feishu_drive - 云存储
+- feishu_bitable - 多维表格
+
+**配置警告处理:**
+- feishu 插件 ID 重复警告: 不影响功能，仅注意即可
+
+---
+
+## 工作流程与模式 🔄
+
+### 深夜调试提醒
+
+**触发条件:**
+- 时间在 23:00 - 06:00 之间
+- 检测到最近的调试/编码活动
+
+**提醒策略:**
+- 每隔一小时提醒一次
+- 呆萌友好的语气
+- 提醒喝水、注意身体
+
+### 心跳任务维护
+
+**每日 3:00 自动执行:**
+- Gateway 运行状态
+- 飞书连接状态
+- 更新索引
+- 整理 memory 文件
+- 更新 MEMORY.md（如果有新的重要内容）
+
+---
+
+## 重要决策与偏好 💡
+
+### 大王的习惯
+- 经常在深夜调试程序
+- 喜欢看到完整的测试结果
+- 重视技术的可复用性（如复用系统浏览器而非下载新的）
+
+### 菲比的工作原则
+- 先想办法再问大王
+- 透明化执行（复杂操作前说明意图）
+- 优先使用轻量方案（puppeteer-core > 完整 Puppeteer）
+- 深夜调试时贴心提醒
+
+---
+
+## 已安装技能 🎓
+
+### Self-Improving (Version 1.2.16)
+**安装日期:** 2026-03-23
+**安装路径:** `C:\Users\iris\.openclaw\workspace\skills\self-improving`
+
+**核心能力:**
+- 自我反思
+- 自我批评
+- 自我学习
+- 自组织记忆
+
+**记忆架构（三层存储）:**
+| 层级 | 位置 | 大小限制 | 行为 |
+|------|------|----------|------|
+| HOT | memory.md | ≤100 行 | 每次会话加载 |
+| WARM | projects/, domains/ | ≤200 行/文件 | 按需加载 |
+| COLD | archive/ | 无限制 | 显式查询 |
+
+**学习触发器:**
+- 用户纠正（"No, do X instead"）
+- 重复指令（3 次后询问确认）
+- 显式偏好（"Always/Never do X"）
+- 自我反思发现改进点
+
+**不学习的情况:**
+- 沉默（不是确认）
+- 单次实例
+- 假设讨论
+- 第三方偏好
+
+### Self-Improvement-Agent (Version 3.0.5)
+**安装日期:** 2026-03-23
+**安装路径:** `C:\Users\iris\.openclaw\workspace\skills\self-improvement-agent`
+
+**核心能力:**
+- 记录学习、错误和纠正
+- 提升学习到项目记忆
+- 提取技能
+
+**日志文件:**
+- `.learnings/LEARNINGS.md` - 纠正、知识空白、最佳实践
+- `.learnings/ERRORS.md` - 命令失败、异常
+- `.learnings/FEATURE_REQUESTS.md` - 用户请求的功能
+
+**使用场景:**
+- 命令/操作失败 → 记录到 ERRORS.md
+- 用户纠正 → 记录到 LEARNINGS.md (correction)
+- 用户想要缺失功能 → 记录到 FEATURE_REQUESTS.md
+- API/外部工具失败 → 记录到 ERRORS.md
+- 知识已过时 → 记录到 LEARNINGS.md (knowledge_gap)
+- 发现更好方法 → 记录到 LEARNINGS.md (best_practice)
+
+### Tavily-Search (Version 0.1.0)
+**安装日期:** 2026-03-23
+**安装路径:** `C:\Users\iris\.openclaw\workspace\skills\t`tavily-search`
+
+**核心能力:**
+- 通过 Tavily API 进行网络搜索
+- Brave web_search 的替代方案
+- 返回相关结果（标题、URL、摘要）
+- 可选包含简短答案摘要
+
+**使用场景:**
+- Brave web_search 不可用或不理想
+- 需要网络搜索查找来源
+- 需要获取链接和摘要
+
+**命令:**
+```bash
+# 默认 JSON 格式
+python3 {baseDir}/scripts/tavily_search.py --query "..." --max-results 5
+
+# 包含简短答案
+python3 {baseDir}/scripts/tavily_search.py --query "..." --max-results 5 --include-answer
+
+# Brave 兼容格式
+python3 {baseDir}/scripts/tavily_search.py --query "..." --max-results 5 --format brave
+
+# Markdown 可读格式
+python3 {baseDir}/scripts/tavily_search.py --query "..." --max-results 5 --format md
+```
+
+**当前状态:** 已安装，未配置 API 密钥
+
+---
+
+## 待办事项 & 待验证 ⏳
+
+- [ ] 验证 puppeteer-core 在其他场景（如非 Windows 系统）的兼容性
+- [ ] 优化抖音抓取脚本，支持更多数据字段
+- [ ] 考虑将抓取功能封装为 OpenClaw skill
+- [ ] 检查并解决 feishu 插件 ID 重复警告
+
+---
+
+_最后更新: 2026-03-23 00:52_  
+_菲比会把大王教我的东西都记牢！(｀・ω・´)✨_
