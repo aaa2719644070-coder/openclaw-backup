@@ -9,6 +9,7 @@
 - [ ] 更新索引
 - [ ] 整理 memory 文件
 - [ ] 更新 MEMORY.md（如果需要）
+- [ ] **每日自动备份**：运行 `scripts/daily-backup.ps1` 备份到 GitHub
 
 ## 深夜提醒（当大王在调试时）
 
