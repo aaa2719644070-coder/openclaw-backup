@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "socket": {
+    "path": "C:\\Users\\iris/.openclaw/exec-approvals.sock",
+    "token": "5TS_yTUpKSNcn23sOUfEgtNtevaCyRDz"
+  },
+  "defaults": {},
+  "agents": {}
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "profiles": {
+    "volcengine:default": {
+      "type": "api_key",
+      "provider": "volcengine",
+      "key": "9ca91965-9204-4a33-b6f9-5acd214f5ebe"
+    }
+  },
+  "usageStats": {
+    "volcengine:default": {
+      "errorCount": 0,
+      "lastUsed": 1774299415687
+    }
+  }
+}

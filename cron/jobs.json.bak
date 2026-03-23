@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "daily-backup",
+      "name": "每日自动备份 OpenClaw 到 GitHub",
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 6 * * *"
+      },
+      "workingDir": "C:\\Users\\iris\\.openclaw\\workspace",
+      "enabled": true,
+      "description": "每天北京时间凌晨6:00自动备份整个.openclaw目录到GitHub云端",
+      "state": {},
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "powershell -File C:\\Users\\iris\\.openclaw\\workspace\\scripts\\daily-backup.ps1"
+      },
+      "sessionTarget": "main"
+    }
+  ]
+}
