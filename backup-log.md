@@ -2,7 +2,7 @@
 
 OpenClaw 工作空间每日自动备份到 GitHub
 
-**备份时间：** 每天凌晨 3:00 (GMT+8)  
+**备份时间：** 每天凌晨 6:00 (GMT+8)  
 **备份脚本：** `scripts/daily-backup.ps1`  
 **远程仓库：** https://github.com/aaa2719644070-coder/openclaw-backup
 
@@ -17,4 +17,5 @@ OpenClaw 工作空间每日自动备份到 GitHub
 ---
 
 <!-- 新日志追加到这里 -->
-[2026-03-23 02:45:33] �?Backup succeeded - Auto backup 2026-03-23 - IRIS (Phibi)
+[2026-03-23 02:45:33] ✅ Backup succeeded - Auto backup 2026-03-23 - IRIS (Phibi)
+[2026-03-24 06:00:52] �?Backup FAILED - Push exit code: 1

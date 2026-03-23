@@ -16,7 +16,7 @@ _这里记录菲比学会的技能，以后遇到类似的问题就知道怎么�
 
 1. **✅ B 站 API（首选，最可靠）**
 ```bash
-node -e "const https = require('https'); const url = 'https://api.bilibili.com/x/web-interface/view?bvid=BV1LnwxzQEhQ'; https.get(url, (res) => { let data = ''; res.on('data', chunk => data += chunk); res.on('end', () => console.log(data)); }).on('error', e => console.error('Error:', e.message));"
+node -e "const https = require('https'); const url = 'https://api.bilibili.com/x/web-interface/view?bvid=BV1LnwxzQEhQ'; https.get(url, (res) => { let data = ''; res.on('data', chunk => data += chunk); res.on('end', () => console.log(data)); }).on('error', e => console.error('Error:', e.message);"
 ```
 
 **优点：**

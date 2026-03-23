@@ -80,8 +80,8 @@ openclaw gateway status
 ### 心跳任务维护
 
 **每日 3:00 自动执行:**
-- Gateway 运行状态
-- 飞书连接状态
+- Gateway 运行状态检查
+- 飞书连接状态检查
 - 更新索引
 - 整理 memory 文件
 - 更新 MEMORY.md（如果有新的重要内容）
@@ -158,7 +158,7 @@ openclaw gateway status
 
 ### Tavily-Search (Version 0.1.0)
 **安装日期:** 2026-03-23
-**安装路径:** `C:\Users\iris\.openclaw\workspace\skills\t`tavily-search`
+**安装路径:** `C:\Users\iris\.openclaw\workspace\skills\tavily-search`
 
 **核心能力:**
 - 通过 Tavily API 进行网络搜索
@@ -186,7 +186,18 @@ python3 {baseDir}/scripts/tavily_search.py --query "..." --max-results 5 --forma
 python3 {baseDir}/scripts/tavily_search.py --query "..." --max-results 5 --format md
 ```
 
-**当前状态:** 已安装，未配置 API 密钥
+**当前状态:** ✅ 已安装，API 密钥已配置，编码问题已修复，可正常使用
+
+### Proactive-Agent (Version 3.1.0)
+**安装日期:** 2026-03-24
+**安装路径:** `C:\Users\iris\.openclaw\workspace\skills\proactive-agent`
+
+**核心能力:**
+- 主动发现需求，提前做事
+- WAL Protocol 提前写日志，不丢上下文
+- Working Buffer 上下文恢复，不用反复问
+- Relentless Resourcefulness 尝试 10 种方法再求助
+- 安全加固，保护隐私
 
 ---
 
@@ -199,5 +210,5 @@ python3 {baseDir}/scripts/tavily_search.py --query "..." --max-results 5 --forma
 
 ---
 
-_最后更新: 2026-03-23 00:52_  
+_最后更新: 2026-03-24 04:55_  
 _菲比会把大王教我的东西都记牢！(｀・ω・´)✨_
