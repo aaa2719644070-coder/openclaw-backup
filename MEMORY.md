@@ -101,11 +101,44 @@ openclaw gateway status
 4. 推送到远程
 5. 记录日志到 `backup-log.md`
 
+**解决编码问题:**
+- PowerShell 默认输出导致 emoji 前面出现乱码 `�?`
+- 修复方案：脚本开头强制设置 UTF-8 编码，追加日志时指定 `-Encoding UTF8`
+
 **成功标准:**
 - 2026-03-23: ✅ 首次成功
 - 2026-03-24: ❌ 第一次失败 → ✅ 第二次成功
 - 2026-03-25: ✅ 成功
-- 2026-04-03: ✅ 成功（手动触发成功
+- 2026-04-03: ✅ 成功（手动触发成功）
+
+---
+
+## 已安装技能清单 🎓
+
+| 技能 | 版本 | 来源 | 状态 |
+|------|------|------|------|
+| Self-Improving | 1.2.16 | ClawHub | ✅ 已更新，工作正常 |
+| Proactivity | 1.0.1 | ClawHub | ✅ 已更新，初始化完成，边界规则已设置 |
+| Self-Improvement-Agent | 3.0.5 | 本地安装 | ✅ 工作正常 |
+| Proactive-Agent | latest | ClawHub | ✅ 已安装更新 |
+| Tavily-Search | 0.1.0 | 本地安装 | ✅ API 已配置，编码问题已修复 |
+| feishu-file-sender | 1.0.9 | 本地安装 | ✅ 测试成功，可发送本地文件到飞书 |
+| skill-finder-cn | - | 本地 | ✅ 工作正常 |
+| mcporter | - | 本地 | ✅ 工作正常 |
+| agent-browser | - | 本地 | ✅ 工作正常 |
+| filesystem | - | 本地 | ✅ 工作正常 |
+| screenshot | - | 本地 | ✅ 工作正常 |
+| weather | - | 本地 | ✅ 工作正常 |
+
+---
+
+## 重要里程碑 ⏱️
+
+| 日期 | 事件 |
+|------|------|
+| 2026-03-22 | 菲比诞生 ✨ 确定身份性格，完成飞书连接，学会 B站/抖音视频提取方法论 |
+| 2026-03-23 | 安装核心自我提升技能（Self-Improving + Proactivity + Self-Improvement-Agent），配置 Tavily 搜索，完成 Git 备份初始化，安装 feishu-file-sender 并测试成功 |
+| 2026-04-03 | 补全每日备份流程文档，修复编码问题，更新所有 ClawHub 技能到最新版本，整理压缩记忆上下文 |
 
 ---
 

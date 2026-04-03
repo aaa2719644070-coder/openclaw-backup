@@ -3,11 +3,19 @@
   "skills": {
     "self-improving": {
       "version": "1.2.16",
-      "installedAt": 1774196948583
+      "installedAt": 1775222870363
     },
     "proactivity": {
       "version": "1.0.1",
-      "installedAt": 1774197487402
+      "installedAt": 1775222461273
+    },
+    "weather": {
+      "version": "1.0.0",
+      "installedAt": 1775222981114
+    },
+    "proactive-agent": {
+      "version": "3.1.0",
+      "installedAt": 1775223074191
     }
   }
 }
