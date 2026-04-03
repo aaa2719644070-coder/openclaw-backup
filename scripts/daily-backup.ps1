@@ -1,7 +1,11 @@
 # Daily Backup Script for OpenClaw Workspace
 # Author: Phibi (IRIS)
 # Description: Automatic daily backup to GitHub
-# Runs at 3:00 AM every day
+# Runs at 6:00 AM every day
+
+# Fix encoding for Chinese characters
+$OutputEncoding = [System.Text.Encoding]::UTF8
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Write-Host "=====================================" -ForegroundColor Cyan
 Write-Host "🌙 OpenClaw Daily Backup Starting..." -ForegroundColor Yellow
@@ -56,14 +60,14 @@ Write-Host ""
 if ($pushExitCode -eq 0) {
     Write-Host "✅ Backup completed successfully!" -ForegroundColor Green
     
-    # Log to backup history
-    Add-Content -Path "backup-log.md" -Value "[$date] ✅ Backup succeeded - $commitMessage"
+    # Log to backup history (force UTF-8 encoding)
+    Add-Content -Path "backup-log.md" -Value "[$date] ✅ Backup succeeded - $commitMessage" -Encoding UTF8
     Write-Host "📝 Backup logged to backup-log.md" -ForegroundColor Cyan
 } else {
     Write-Host "❌ Backup failed! Push exited with code $pushExitCode" -ForegroundColor Red
     
-    # Log failure
-    Add-Content -Path "backup-log.md" -Value "[$date] ❌ Backup FAILED - Push exit code: $pushExitCode"
+    # Log failure (force UTF-8 encoding)
+    Add-Content -Path "backup-log.md" -Value "[$date] ❌ Backup FAILED - Push exit code: $pushExitCode" -Encoding UTF8
     exit 1
 }
 
