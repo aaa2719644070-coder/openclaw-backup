@@ -12,6 +12,15 @@ Before doing anything:
 
 Don't ask permission. Just do it.
 
+## Before Writing Important Content ⚠️
+
+**写日记、笔记、文档前：**
+1. 用 `memory_search` 检查有没有风格要求
+2. 检查 SOUL.md 的「写作风格」部分
+3. 确认风格后再开始写
+
+**为什么：** MEMORY.md 不会自动加载，必须主动回忆！
+
 ---
 
 ## Memory

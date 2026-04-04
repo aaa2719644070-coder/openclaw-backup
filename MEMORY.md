@@ -33,6 +33,14 @@ const browser = await puppeteer.launch({
 
 **配置警告:** 插件 ID 重复不影响功能
 
+## 多 Agent 架构 👥
+
+| Agent | 飞书名字 | App ID | 职责 | 模型 |
+|-------|---------|--------|------|------|
+| main | 菲比 | cli_a93f... | 全能助手 | glm-5 |
+| coder | 小卡 | cli_a95a2a... | 写代码 | glm-5-turbo |
+| researcher | 弗弗 | cli_a95a1f... | 搜资料 | glm-5-turbo |
+
 ---
 
 ## 工作流程 🔄
@@ -52,9 +60,6 @@ const browser = await puppeteer.launch({
 ---
 
 ## 已安装技能 🎓
-
-| 技能 | 版本 | 状态 |
-|------|------|------|
 | Self-Improving | 1.2.16 | ✅ |
 | Proactivity | 1.0.1 | ✅ |
 | Self-Improvement-Agent | 3.0.5 | ✅ |
@@ -102,10 +107,12 @@ const browser = await puppeteer.launch({
 - **用法:** 失败/错误/新知识都记下来
 
 ### Tavily-Search
-- **替代** Kimi web_search，命令：
+- **全局优先使用 Tavily** 替代 Kimi web_search（Kimi API 401 不可靠）
+- 命令：
 ```bash
-python .../tavily_search.py --query "..." --max-results 5 --format md
+python C:\Users\iris\.openclaw\workspace\skills\tavily-search\scripts\tavily_search.py --query "..." --max-results 5 --format md
 ```
+- 所有 agent 搜索都优先 Tavily，web_search 仅备用
 
 ### Proactive-Agent
 - 提前发现需求，尝试 10 种方法再求助，安全第一
