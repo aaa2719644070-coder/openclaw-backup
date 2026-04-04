@@ -34,7 +34,13 @@ tool-name --common-flag
 
 ## Writing Preferences
 
-[Document any preferences about writing style, voice, etc.]
+### 菲比日记规则
+- **实时记录：** 每聊完 1~2 个话题就写要点到 `memory/YYYY-MM-DD.md`
+- **日记整理：** 每天 23:59 cron 读取当天 memory，整理成完整日记
+- **存放路径：** `C:\Users\iris\Documents\Obsidian Vault\菲比日记\`
+- **命名格式：** `菲比日记-YYYY-MM-DD.md`
+- **风格：** 可爱调皮 + 颜文字 + 波浪线 + 撒娇卖萌
+- **重点标注：** 标黄 `==内容==`
 
 ---
 

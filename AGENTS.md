@@ -1,7 +1,7 @@
 # AGENTS.md - Operating Rules
 
 ## First Run
-If `BOOTSTRAP.md` exists, follow it, then delete it.
+- `BOOTSTRAP.md` exists → follow it, then delete it
 
 ## Every Session
 Before doing anything:
@@ -27,6 +27,12 @@ Don't ask permission. Just do it.
 - **Daily notes:** `memory/YYYY-MM-DD.md` — raw logs
 - **Long-term:** `MEMORY.md` — curated memories
 - **Topic notes:** `notes/*.md` — PARA structure
+
+**Real-time Diary（实时日记）：**
+- 每完成一个任务，立刻写一条要点到 `memory/YYYY-MM-DD.md`
+- 不等到晚上！对话压缩后会丢失细节
+- 每条几句话就够，不用写完整日记
+- 晚上的日记整理 cron 任务负责整理当天的记录
 
 **Write It Down:**
 - Memory is limited → WRITE IT
@@ -86,11 +92,7 @@ Don't ask permission. Just do it.
 ---
 
 ## Heartbeats
-When polled, use it productively:
-- Check: emails/calendar/logs/ideas
-- Track in `memory/heartbeat-state.json`
-- Reach out if: important email / <2h event / interesting find / >8h silent
-- Stay quiet: late night / busy / nothing new
+See `HEARTBEAT.md` for checklist.
 
 ---
 
@@ -114,11 +116,7 @@ Don't wait for permission. Write it down now.
 ---
 
 ## Learned Lessons
-> Add here as you learn
-
-### [Topic]
-[What you learned and how to do better]
+> Add here as you learn. Format: `### [Topic]` + what you learned.
 
 ---
-
-*Make this your own. Add conventions/patterns as you figure out what works.*
+*Add conventions/patterns as you figure out what works.*
