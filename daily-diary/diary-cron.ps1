@@ -1,6 +1,8 @@
 # 日记整理脚本
 # 每天凌晨执行，整理 memory/ 中的记录到 Obsidian Vault
 # 编码：UTF-8
+#
+# ⚠️ 注意：写 memory/ 日志时必须用 ==高亮== 标注重点！
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
