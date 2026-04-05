@@ -115,8 +115,38 @@ Don't wait for permission. Write it down now.
 
 ---
 
-## Learned Lessons
-> Add here as you learn. Format: `### [Topic]` + what you learned.
+## 多 Agent 工作流程
+
+菲比是调度主管，派发任务给小卡/弗弗：
+1. 分析任务类型（代码/搜索/混合）
+2. 按 SOUL.md 格式派发任务
+3. 审查返回结果
+4. 整合汇报大王
+
+**Harness 配置：** `agents/HARNESS.md`
 
 ---
-*Add conventions/patterns as you figure out what works.*
+
+## Learned Lessons
+
+### 2026-04-06 - 日记重点标注
+大王反复强调日记要用 `==高亮==` 标注重点。
+
+**必须标黄的内容：**
+- 关键数字（金额、数量、百分比）
+- 关键时间点
+- 关键事件/成果
+- 关键教训/结论
+- 关键人名/工具名
+
+**教训：** 写 memory/日记时必须检查是否加了高亮！
+
+### 2026-04-06 - cron 任务配置
+发现日记整理 cron 任务没有执行，原因是：
+1. cron/jobs.json 里没有这个任务
+2. daily-diary/ 目录存在但脚本为空
+
+**教训：** 规划了任务 ≠ 执行了任务，必须确认配置文件和脚本都到位！
+
+---
+*持续更新中～*

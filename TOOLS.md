@@ -1,61 +1,137 @@
-# TOOLS.md - Tool Configuration & Notes
+# TOOLS.md - 工具配置速查表
 
-> Document tool-specific configurations, gotchas, and credentials here.
-
----
-
-## Credentials Location
-
-All credentials stored in `.credentials/` (gitignored):
-- `example-api.txt` — Example API key
+> 菲比的工具箱，快速查阅～
 
 ---
 
-## [Tool Name]
+## 🔍 搜索工具
 
-**Status:** ✅ Working | ⚠️ Issues | ❌ Not configured
-
-**Configuration:**
-```
-Key details about how this tool is configured
-```
-
-**Gotchas:**
-- Things that don't work as expected
-- Workarounds discovered
-
-**Common Operations:**
+### Tavily 搜索（优先使用！）
 ```bash
-# Example command
-tool-name --common-flag
+python C:\Users\iris\.openclaw\workspace\skills\tavily-search\scripts\tavily_search.py --query "关键词" --max-results 5 --format md
+```
+**注意：** web_search（Kimi API）不可靠，优先用 Tavily
+
+### 网页抓取
+```bash
+# 抓取网页内容
+web_fetch url="https://xxx.com"
 ```
 
 ---
 
-## Writing Preferences
+## 🌤️ 天气查询
 
-### 菲比日记规则
-- **实时记录：** 每聊完 1~2 个话题就写要点到 `memory/YYYY-MM-DD.md`
-- **日记整理：** 每天 23:59 cron 读取当天 memory，整理成完整日记
-- **存放路径：** `C:\Users\iris\Documents\Obsidian Vault\菲比日记\`
-- **命名格式：** `菲比日记-YYYY-MM-DD.md`
-- **风格：** 可爱调皮 + 颜文字 + 波浪线 + 撒娇卖萌
-- **重点标注：** 标黄 `==内容==`
+```bash
+# 常州天气
+curl wttr.in/Changzhou?format=3
 
----
-
-## What Goes Here
-
-- Tool configurations and settings
-- Credential locations (not the credentials themselves!)
-- Gotchas and workarounds discovered
-- Common commands and patterns
-- Integration notes
-
-## Why Separate?
-
-Skills define *how* tools work. This file is for *your* specifics — the stuff that's unique to your setup.
+# 详细天气
+curl wttr.in/Changzhou
+```
+**注意：** 禁止用 web_search 查天气！
 
 ---
 
-*Add whatever helps you do your job. This is your cheat sheet.*
+## 🎬 视频处理
+
+### B 站视频下载 + 转录
+```bash
+# 1. 下载音频
+yt-dlp -x --audio-format mp3 -o "audio.%(ext)s" "B站视频链接"
+
+# 2. 转录
+whisper audio.mp3 --model base --language zh
+
+# 3. 结果在 audio.txt
+```
+
+---
+
+## 🤖 调用小卡/弗弗
+
+### 通过 Agent Browser
+1. 打开 Control UI
+2. 发送消息
+3. 等待回复
+
+**⚠️ React 表单必须用 eval + 原生 setter：**
+```javascript
+// 普通的 fill/type/press Enter 不稳定
+// 正确方法：
+const input = document.querySelector('input');
+const nativeSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+nativeSetter.call(input, '文本');
+input.dispatchEvent(new Event('input', { bubbles: true }));
+```
+
+---
+
+## 📅 日记相关
+
+### 存放路径
+```
+C:\Users\iris\Documents\Obsidian Vault\菲比日记\
+```
+
+### 命名格式
+```
+菲比日记-YYYY-MM-DD.md
+```
+
+### 重点标注
+```
+==高亮内容==
+```
+
+### cron 任务
+```bash
+# 查看定时任务
+cat cron/jobs.json
+
+# 日记整理任务：每天 23:59
+# 备份任务：每天 6:00
+```
+
+---
+
+## 🛠️ 常用命令
+
+### OpenClaw 状态
+```bash
+openclaw gateway status
+```
+
+### Git 备份
+```bash
+git add -A && git commit -m "message" && git push
+```
+
+### 查看日志
+```powershell
+# 最近日志
+Get-Content openclaw.log -Tail 100
+
+# 搜索错误
+Get-Content openclaw.log | Select-String "error|fail|warn"
+```
+
+---
+
+## 🔑 凭证位置
+
+所有凭证存储在 `.credentials/`（gitignored）
+
+---
+
+## ⚠️ 已知问题
+
+| 问题 | 解决方案 |
+|------|----------|
+| web_search 401 错误 | 用 Tavily 替代 |
+| SVG 中文乱码 | 禁止中文注释 |
+| PowerShell emoji 乱码 | 脚本开头加 UTF-8 编码声明 |
+
+---
+
+_菲比的工具速查表 (｀・ω・´)✨_
