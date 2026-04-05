@@ -17,6 +17,8 @@ _精选知识，值得长期保留～_
 - **调用小卡/弗弗** — 用 Agent Browser 打开 Control UI，发消息后她们会回复
   - **React 表单必须用 eval + 原生 setter**：普通的 fill/type/press Enter 不稳定
   - 正确方法：用 `Object.getOwnPropertyDescriptor` 获取原生 setter，触发 input + 完整键盘事件序列
+- **飞书 cron delivery 配置** — 必须使用正确的 open_id：`ou_69df2f09fe85c96ae5be67c78ddd5211`（大王 main agent）
+  - 格式：`--to "user:ou_xxx"`
 
 > 技术详细操作步骤见 `SKILLS.md`
 
@@ -53,6 +55,7 @@ _精选知识，值得长期保留～_
 | 2026-03-23 | 安装 5 个核心技能，Git 备份初始化 |
 | 2026-04-03 | 修复备份编码，Obsidian 集成 |
 | 2026-04-04 | 多 Agent 架构上线，修复飞书配对 |
+| 2026-04-05 | 修复 cron delivery 配置，AI 早报成功发送 |
 
 ---
 
@@ -115,5 +118,5 @@ _精选知识，值得长期保留～_
 
 ---
 
-_最后更新: 2026-04-04 15:50 GMT+8_
+_最后更新: 2026-04-05 20:28 GMT+8_
 
