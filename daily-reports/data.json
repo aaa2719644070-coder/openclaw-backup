@@ -1,0 +1,141 @@
+{
+  "date": "2026-04-06 星期一",
+  "total_news": 15,
+  "sources": 6,
+  "headlines": [
+    {
+      "title": "OpenAI 完成 1220 亿美元融资，估值达 8520 亿美元",
+      "content": "美国开放人工智能研究中心(OpenAI)宣布结束最新一轮融资，共筹集资金 1220 亿美元，公司估值达 8520 亿美元，成为全球市值最高的私有企业之一。",
+      "url": "https://k.sina.com.cn/article_7857201856_1d45362c001903vmy2.html",
+      "tags": ["重磅", "OpenAI", "融资"],
+      "scores": {"新鲜度": 95, "炸裂度": 98, "相关性": 90}
+    },
+    {
+      "title": "SpaceX 提交 IPO，估值或达 1.75 万亿美元",
+      "content": "SpaceX 机密提交首次公开募股(IPO)，可能使公司估值达到 1.75 万亿美元，这可能是历史上最大的 IPO。",
+      "url": "https://coaio.com/zh/news/2026/04/breaking-tech-news-on-april-3-2026-ai-advances-space-triumphs-and-2lcc/",
+      "tags": ["重磅", "SpaceX", "IPO"],
+      "scores": {"新鲜度": 92, "炸裂度": 96, "相关性": 75}
+    }
+  ],
+  "funding": [
+    {
+      "title": "OpenAI 融资 1220 亿美元创纪录",
+      "content": "亚马逊、英伟达和软银作为伙伴企业共向 OpenAI 注资 1100 亿美元，OpenAI 正积极筹备今年内 IPO。",
+      "url": "https://k.sina.com.cn/article_7857201856_1d45362c001903vmy2.html",
+      "tags": ["OpenAI", "融资", "IPO"],
+      "scores": {"新鲜度": 95, "炸裂度": 98}
+    },
+    {
+      "title": "四大云服务商 AI 支出达 6500 亿美元",
+      "content": "AWS、Azure、GCP、阿里云预计今年 AI 基础设施投资达 6500 亿美元，显示 AI 算力需求持续爆发。",
+      "url": "https://juejin.cn/post/7624133608766505010",
+      "tags": ["云服务", "投资", "算力"],
+      "scores": {"新鲜度": 90, "炸裂度": 85}
+    },
+    {
+      "title": "微软在新加坡投资 55 亿美元建 AI 基础设施",
+      "content": "微软计划未来几年在新加坡投资约 55 亿美元，用于云端和 AI 基础设施建设，亚洲布局加速。",
+      "url": "https://k.sina.com.cn/article_7857201856_1d45362c001903vsm8.html",
+      "tags": ["微软", "新加坡", "投资"],
+      "scores": {"新鲜度": 88, "炸裂度": 80}
+    }
+  ],
+  "models": [
+    {
+      "title": "Google 开源 Gemma 4，专为高级推理设计",
+      "content": "Google 发布开源模型 Gemma 4，专为高级推理设计，与英伟达合作优化 GPU 性能。",
+      "url": "https://juejin.cn/post/7624133608766505010",
+      "tags": ["Google", "Gemma", "开源"],
+      "scores": {"新鲜度": 92, "相关性": 88}
+    },
+    {
+      "title": "阿里 Qwen3.6-Plus：一句话驱动 AI 写代码",
+      "content": "国产编程模型 Qwen3.6-Plus 发布，多模态智能体编程突破，支持一句话驱动 AI 写代码。",
+      "url": "https://juejin.cn/post/7624133608766505010",
+      "tags": ["阿里", "Qwen", "编程"],
+      "scores": {"新鲜度": 90, "相关性": 92}
+    },
+    {
+      "title": "智谱AI GLM-5V-Turbo 多模态基座上线",
+      "content": "GLM-5V-Turbo 多模态编码基座模型上线，支持图像理解和代码生成，国产生态持续完善。",
+      "url": "https://juejin.cn/post/7624133608766505010",
+      "tags": ["智谱AI", "GLM", "多模态"],
+      "scores": {"新鲜度": 88, "相关性": 90}
+    },
+    {
+      "title": "OpenAI GPT-5.4：可直接操作计算机",
+      "content": "GPT-5.4 升级，可直接操作计算机、跨应用执行复杂工作流，Agent 能力大幅提升。",
+      "url": "https://juejin.cn/post/7624133608766505010",
+      "tags": ["OpenAI", "GPT-5", "Agent"],
+      "scores": {"新鲜度": 95, "炸裂度": 96}
+    },
+    {
+      "title": "Nvidia 发布应用解决 PC 游戏编译着色器等待",
+      "content": "Nvidia 宣布新应用，通过在机器空闲时预编译着色器，解决 PC 游戏烦人的等待时间问题。",
+      "url": "https://coaio.com/zh/news/2026/04/breaking-tech-news-on-april-3-2026-ai-advances-space-triumphs-and-2lcc/",
+      "tags": ["Nvidia", "游戏", "优化"],
+      "scores": {"新鲜度": 85, "相关性": 70}
+    }
+  ],
+  "china": [
+    {
+      "title": "上海累计 157 款生成式 AI 服务备案",
+      "content": "上海新增 7 款生成式 AI 服务备案，累计 157 款。北京、上海、深圳成为全球 AI 创新「极核」城市。",
+      "url": "https://juejin.cn/post/7624133608766505010",
+      "tags": ["上海", "备案", "政策"],
+      "scores": {"新鲜度": 85, "相关性": 85}
+    },
+    {
+      "title": "世界首台智能育种机器人「吉儿」面世",
+      "content": "智能育种机器人「吉儿」面世，15 秒完成单朵花授粉，农业 AI 迎来突破性进展。",
+      "url": "https://juejin.cn/post/7624133608766505010",
+      "tags": ["农业", "机器人", "国产"],
+      "scores": {"新鲜度": 90, "炸裂度": 85}
+    },
+    {
+      "title": "AIGC 重塑短剧行业：单集成本压至 5000 元",
+      "content": "AIGC 制作短剧单集成本压至 5000 元以内，周期缩至 3-7 天，行业格局巨变。",
+      "url": "https://juejin.cn/post/7624133608766505010",
+      "tags": ["短剧", "AIGC", "成本"],
+      "scores": {"新鲜度": 85, "相关性": 88}
+    },
+    {
+      "title": "国家药监局发布「人工智能+药品监管」实施意见",
+      "content": "国家药监局发布《关于「人工智能+药品监管」的实施意见》，AI+医疗监管框架逐步完善。",
+      "url": "https://www.capitalfutures.com.tw/zh-tw/Financial/BreakingNewsArticle?ContentId=C26040200493",
+      "tags": ["政策", "医疗", "监管"],
+      "scores": {"新鲜度": 82, "相关性": 80}
+    },
+    {
+      "title": "广州白云区最高支持 1000 万元扶持 AI 产业",
+      "content": "广州市白云区印发 AI 产业支持措施，单项最高支持达 1000 万元，全域开展「千模智赋百业」行动。",
+      "url": "https://k.sina.com.cn/article_7857201856_1d45362c001903vsm8.html",
+      "tags": ["广州", "政策", "投资"],
+      "scores": {"新鲜度": 80, "相关性": 75}
+    }
+  ],
+  "security": [
+    {
+      "title": "Anthropic Claude Code CLI 源代码泄露",
+      "content": "51.2 万行代码暴露，泄露内容显示 Claude Code 计划包括持久代理和虚拟助手 Buddy。Anthropic 已紧急处理。",
+      "url": "https://coaio.com/zh/news/2026/04/breaking-tech-news-on-april-3-2026-ai-advances-space-triumphs-and-2lcc/",
+      "tags": ["安全", "Anthropic", "泄露"],
+      "scores": {"新鲜度": 96, "炸裂度": 94}
+    },
+    {
+      "title": "百度自动驾驶出租车系统故障，乘客被困",
+      "content": "百度自动驾驶出租车在中国出现系统故障，导致乘客被困数小时，自动驾驶安全再引关注。",
+      "url": "https://coaio.com/zh/news/2026/04/breaking-tech-news-on-april-3-2026-ai-advances-space-triumphs-and-2lcc/",
+      "tags": ["安全", "百度", "自动驾驶"],
+      "scores": {"新鲜度": 88, "炸裂度": 82}
+    },
+    {
+      "title": "瑞士官员起诉 xAI Grok 诽谤和性别歧视",
+      "content": "一位瑞士官员起诉 xAI 的 Grok，声称其生成诽谤和性别歧视内容，引发 AI 伦理讨论。",
+      "url": "https://coaio.com/zh/news/2026/04/breaking-tech-news-on-april-3-2026-ai-advances-space-triumphs-and-2lcc/",
+      "tags": ["安全", "xAI", "伦理"],
+      "scores": {"新鲜度": 85, "炸裂度": 80}
+    }
+  ]
+}

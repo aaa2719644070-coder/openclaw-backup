@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 资讯早报 🤖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header .date {
+            color: #888;
+            font-size: 1.1em;
+        }
+        .stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .stat-item .number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #f5576c;
+        }
+        .stat-item .label {
+            color: #aaa;
+            font-size: 0.9em;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title .emoji {
+            font-size: 1.2em;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        .news-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(245, 87, 108, 0.5);
+        }
+        .news-card.headline {
+            background: linear-gradient(135deg, rgba(245,87,108,0.2), rgba(240,147,251,0.2));
+            border-color: #f5576c;
+        }
+        .news-title {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .news-title a {
+            color: #fff;
+            text-decoration: none;
+        }
+        .news-title a:hover {
+            color: #f5576c;
+        }
+        .news-content {
+            color: #aaa;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        .news-meta {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(255,255,255,0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            color: #f093fb;
+        }
+        .scores {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .score {
+            background: rgba(245,87,108,0.2);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75em;
+        }
+        .score.high {
+            color: #f5576c;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .footer .phoebe {
+            color: #f093fb;
+        }
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .news-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI 资讯早报</h1>
+            <div class="date" id="report-date">2026-04-06 星期一</div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="number" id="total-news">0</div>
+                    <div class="label">条资讯</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" id="sources">0</div>
+                    <div class="label">个来源</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 头条 -->
+        <div class="section" id="headline-section">
+            <h2 class="section-title"><span class="emoji">🔥</span> 重磅头条</h2>
+            <div class="news-grid" id="headline-grid"></div>
+        </div>
+
+        <!-- 融资动态 -->
+        <div class="section" id="funding-section">
+            <h2 class="section-title"><span class="emoji">💰</span> 融资动态</h2>
+            <div class="news-grid" id="funding-grid"></div>
+        </div>
+
+        <!-- 模型更新 -->
+        <div class="section" id="models-section">
+            <h2 class="section-title"><span class="emoji">🤖</span> 模型更新</h2>
+            <div class="news-grid" id="models-grid"></div>
+        </div>
+
+        <!-- 国内动态 -->
+        <div class="section" id="china-section">
+            <h2 class="section-title"><span class="emoji">🇨🇳</span> 国内动态</h2>
+            <div class="news-grid" id="china-grid"></div>
+        </div>
+
+        <!-- 安全关注 -->
+        <div class="section" id="security-section">
+            <h2 class="section-title"><span class="emoji">⚠️</span> 安全关注</h2>
+            <div class="news-grid" id="security-grid"></div>
+        </div>
+
+        <div class="footer">
+            <p>由 <span class="phoebe">菲比</span> 整理 · 数据来源：Tavily API</p>
+            <p>每天 7:30 自动更新</p>
+        </div>
+    </div>
+
+    <script>
+        // 加载数据
+        async function loadData() {
+            try {
+                const response = await fetch('data.json');
+                const data = await response.json();
+                renderData(data);
+            } catch (error) {
+                console.error('加载数据失败:', error);
+                document.getElementById('headline-grid').innerHTML = 
+                    '<div class="news-card"><p>暂无数据，请等待菲比更新～</p></div>';
+            }
+        }
+
+        function renderData(data) {
+            // 更新日期
+            document.getElementById('report-date').textContent = data.date;
+            document.getElementById('total-news').textContent = data.total_news || data.headlines?.length || 0;
+            document.getElementById('sources').textContent = data.sources || 5;
+
+            // 渲染头条
+            renderSection('headline-grid', data.headlines, true);
+            
+            // 渲染其他分类
+            renderSection('funding-grid', data.funding);
+            renderSection('models-grid', data.models);
+            renderSection('china-grid', data.china);
+            renderSection('security-grid', data.security);
+
+            // 隐藏空分类
+            hideEmptySections(data);
+        }
+
+        function renderSection(containerId, items, isHeadline = false) {
+            const container = document.getElementById(containerId);
+            if (!items || items.length === 0) {
+                container.innerHTML = '<div class="news-card"><p style="color:#666">暂无内容</p></div>';
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div class="news-card ${isHeadline ? 'headline' : ''}">
+                    <div class="news-title">
+                        ${item.url ? `<a href="${item.url}" target="_blank">${item.title}</a>` : item.title}
+                    </div>
+                    <div class="news-content">${item.content || ''}</div>
+                    <div class="news-meta">
+                        ${item.tags?.map(tag => `<span class="tag">${tag}</span>`).join('') || ''}
+                    </div>
+                    ${item.scores ? `
+                        <div class="scores">
+                            ${Object.entries(item.scores).map(([key, value]) => 
+                                `<span class="score ${value > 80 ? 'high' : ''}">${key}: ${value}</span>`
+                            ).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function hideEmptySections(data) {
+            const sections = {
+                'funding-section': data.funding,
+                'models-section': data.models,
+                'china-section': data.china,
+                'security-section': data.security
+            };
+
+            for (const [id, items] of Object.entries(sections)) {
+                if (!items || items.length === 0) {
+                    document.getElementById(id).style.display = 'none';
+                }
+            }
+        }
+
+        // 初始化
+        loadData();
+    </script>
+</body>
+</html>

@@ -50,20 +50,22 @@ whisper audio.mp3 --model base --language zh
 
 ## 🤖 调用小卡/弗弗
 
-### 通过 Agent Browser
-1. 打开 Control UI
-2. 发送消息
-3. 等待回复
+### 通过命令行（牢记！）
+```bash
+# 调用小卡（代码工程师）
+openclaw agent --agent coder --message "任务内容" --deliver
 
-**⚠️ React 表单必须用 eval + 原生 setter：**
-```javascript
-// 普通的 fill/type/press Enter 不稳定
-// 正确方法：
-const input = document.querySelector('input');
-const nativeSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-nativeSetter.call(input, '文本');
-input.dispatchEvent(new Event('input', { bubbles: true }));
+# 调用弗弗（研究员）
+openclaw agent --agent researcher --message "任务内容" --deliver
 ```
+
+⚠️ **`--deliver` 参数必须加，否则看不到回复！**
+
+### 职责分工
+| Agent | 职责 | 调用场景 |
+|-------|------|--------|
+| 小卡 | 写代码、修 Bug、技术实现 | 功能开发、脚本编写 |
+| 弗弗 | 搜资料、调研、整理信息 | 资讯搜索、文献整理 |
 
 ---
 

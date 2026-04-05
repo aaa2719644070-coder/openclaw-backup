@@ -16,6 +16,10 @@
     "proactive-agent": {
       "version": "3.1.0",
       "installedAt": 1775223074191
+    },
+    "video-summary": {
+      "version": "1.6.4",
+      "installedAt": 1775409424776
     }
   }
 }
