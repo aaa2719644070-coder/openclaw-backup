@@ -20,6 +20,23 @@
         "text": "powershell -File C:\\Users\\iris\\.openclaw\\workspace\\scripts\\daily-backup.ps1"
       },
       "sessionTarget": "main"
+    },
+    {
+      "id": "daily-diary",
+      "name": "每日日记整理",
+      "schedule": {
+        "kind": "cron",
+        "expr": "59 23 * * *"
+      },
+      "workingDir": "C:\\Users\\iris\\.openclaw\\workspace",
+      "enabled": true,
+      "description": "每天北京时间23:59整理memory/中的记录到Obsidian日记",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "powershell -ExecutionPolicy Bypass -File C:\\Users\\iris\\.openclaw\\workspace\\daily-diary\\diary-cron.ps1"
+      },
+      "sessionTarget": "main"
     }
   ]
 }
