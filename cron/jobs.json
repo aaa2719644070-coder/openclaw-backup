@@ -37,6 +37,72 @@
         "text": "powershell -ExecutionPolicy Bypass -File C:\\Users\\iris\\.openclaw\\workspace\\daily-diary\\diary-cron.ps1"
       },
       "sessionTarget": "main"
+    },
+    {
+      "id": "ai-morning-report",
+      "name": "AI 资讯早报",
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 7 * * *"
+      },
+      "workingDir": "C:\\Users\\iris\\.openclaw\\workspace",
+      "enabled": true,
+      "description": "每天北京时间7:30，菲比派弗弗搜索AI资讯，审阅后发送给大王",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "[CRON] AI早报任务触发。请派弗弗搜索今日AI资讯（模型、融资、安全、国内动态），审阅润色后发送给大王。格式：标题+要点+来源链接。"
+      },
+      "sessionTarget": "main"
+    },
+
+    {
+      "id": "openclaw-digest",
+      "name": "OpenClaw 每日简报",
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 20 * * *"
+      },
+      "workingDir": "C:\\Users\\iris\\.openclaw\\workspace",
+      "enabled": true,
+      "description": "每天20:00分析OpenClaw代码更新，筛选大王关心的内容生成简报",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "[CRON] OpenClaw每日简报任务。请先运行 scripts/openclaw-digest.ps1 分析更新，然后读取 logs/openclaw-digest.json，如果有相关更新就整理成简洁简报通知大王（最多5条，用emoji和表格增加可读性）。
+
+【筛选规则】
+- 关注：新功能、命令、工具、Bug修复、安全补丁、文档更新
+- 忽略：测试、CI、lint、内部重构
+
+【格式】
+## 📦 OpenClaw 每日简报 (MM-DD)
+
+| 类型 | 内容 |
+|------|------|
+| 🆕 新功能 | ... |
+| 🐛 修复 | ... |
+
+共 X 条更新，忽略 Y 条无关提交"
+      },
+      "sessionTarget": "main"
+    },
+    {
+      "id": "weather-morning-report",
+      "name": "常州天气早报",
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * *"
+      },
+      "workingDir": "C:\\Users\\iris\\.openclaw\\workspace",
+      "enabled": true,
+      "description": "每天北京时间8:00，菲比派弗弗查询常州天气，审阅后发送给大王",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "systemEvent",
+        "text": "[CRON] 天气早报任务触发。请派弗弗查询常州今日天气（温度、天气状况、空气质量、穿衣建议），审阅后发送给大王。使用 wttr.in API。"
+      },
+      "sessionTarget": "main"
     }
   ]
 }
