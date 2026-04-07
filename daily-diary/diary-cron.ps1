@@ -47,6 +47,38 @@ if (Test-Path $diaryFile) {
 
 # 读取 memory 内容
 $memoryContent = Get-Content $memoryFile -Raw -Encoding UTF8
+$memoryLines = Get-Content $memoryFile -Encoding UTF8
+
+# 提取时间线（从 ## 标题中提取时间段）
+$timeline = @()
+$inTimeline = $false
+foreach ($line in $memoryLines) {
+    if ($line -match '^##\s*(\S+\s+\d{2}:\d{2}(?:-\d{2}:\d{2})?)\s*-\s*(.+)$') {
+        $timeStr = $matches[1]
+        $eventTitle = $matches[2]
+        $timeline += "| $timeStr | $eventTitle |"
+        $inTimeline = $true
+    }
+}
+
+# 生成时间线表格
+$timelineMarkdown = if ($timeline.Count -gt 0) {
+    @"
+### 📊 今日时间线
+
+| 时间 | 事件 |
+|------|------|
+$($timeline -join "`n")
+
+---
+
+"@
+} else {
+    ""
+}
+
+# 统计条目数
+$entryCount = ($memoryContent | Select-String -Pattern "^## " -AllMatches).Matches.Count
 
 # 生成日记内容
 $diaryContent = @"
@@ -54,10 +86,12 @@ $diaryContent = @"
 
 > 📅 $dayOfWeek | 🌤️ 天气：未知
 > 💤 大王起床时间：可能很晚？
+> 📝 ==共 $entryCount 条记录==
 
 ---
 
-## 📝 今日记录
+$timelineMarkdown
+## 📝 今日详细记录
 
 $memoryContent
 
